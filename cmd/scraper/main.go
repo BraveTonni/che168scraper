@@ -36,5 +36,5 @@ func main() {
 		logger.Fatal(err)
 	}
 
-	logger.Info("Scrap finished. Result writed to: ", output)
+	logger.Info("Scrap finished. Result written to: ", output)
 }
