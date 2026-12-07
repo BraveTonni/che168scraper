@@ -5,8 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"time"
+
+	http "github.com/bogdanfinn/fhttp"
 )
 
 func MakeRequest(ctx context.Context, url string, retries int) ([]byte, error) {
@@ -60,11 +61,12 @@ func requestWithRetry(ctx context.Context, url string, retries int) (*http.Respo
 	)
 }
 
-func doOnce(ctx context.Context, client *http.Client, url string) (*http.Response, error) {
+func doOnce(ctx context.Context, client httpClient, url string) (*http.Response, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return nil, fmt.Errorf("new request: %w", err)
 	}
+	req.Header.Set("User-Agent", userAgent)
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("do request: %w", err)
