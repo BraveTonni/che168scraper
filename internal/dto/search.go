@@ -5,11 +5,12 @@ type SearchCar struct {
 	CarName     string `json:"carname"`
 	CertStatus  int    `json:"cert_status"`
 	ClaimStatus int    `json:"claim_status"`
-	CName       string `json:"c_name"`
-	DealerId    int    `json:"dealer_id"`
-	FuelName    string `json:"fuel_name"`
-	ImageUrl    string `json:"image_url"`
-	InfoId      int    `json:"info_id"`
+	CName       string `json:"cname"`
+	DealerId    int    `json:"dealerid"`
+	FuelName    string `json:"fuelname"`
+	ImageUrl    string `json:"imageurl"`
+	InfoId      int    `json:"infoid"`
+	IsTTP       int    `json:"is_ttp"`
 	Mileage     string `json:"mileage"`
 	MrStatus    int    `json:"mr_status"`
 	Price       string `json:"price"`
