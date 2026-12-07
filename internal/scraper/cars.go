@@ -28,7 +28,7 @@ func GetCars(ctx context.Context, carsCount int) ([]dto.SearchResponse, error) {
 			return nil, fmt.Errorf("empty result, page %d", pageIndex)
 		}
 		if resp.Result.TotalCount < carsCount {
-			return nil, fmt.Errorf("page %d: %w", pageIndex, ErrCarsLessThenPassed)
+			return nil, fmt.Errorf("page %d: %w", pageIndex, ErrCarsLessThanPassed)
 		}
 
 		result = append(result, *resp)
